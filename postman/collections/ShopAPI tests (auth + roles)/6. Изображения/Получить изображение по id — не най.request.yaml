@@ -1,0 +1,15 @@
+$kind: http-request
+name: Получить изображение по id — не найдено (404)
+url: "{{baseUrl}}/api/v1/image/00000000-0000-0000-0000-000000000000"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{customerToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 404", function () { pm.response.to.have.status(404); });
+      pm.test("Есть текст ошибки", function () { pm.expect(pm.response.json().message).to.be.a("string").and.not.empty; });
+    language: text/javascript
+order: 6000

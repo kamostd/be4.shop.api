@@ -1,0 +1,112 @@
+services:
+  be4.auth:
+    build:
+      context: .
+      dockerfile: Docker/Dockerfile.auth
+    env_file:
+      - .env.auth
+    networks:
+      - be4.microservice.network
+      - be4.auth.db.network
+    volumes:
+      - ./logs/be4.auth:/app/logs
+    # ports:
+    #   - "50051:50051"
+    depends_on:
+      be4.auth.db:
+        condition: service_healthy
+        restart: true
+      be4.auth.migration:
+        condition: service_completed_successfully
+
+  be4.auth.db:
+    image: postgres:19-bookworm
+    container_name: grpc.auth.db
+    env_file:
+      - .env.auth
+    volumes:
+      - ./out/be4.auth.db:/var/lib/postgresql
+    networks:
+      - be4.auth.db.network
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -h $${POSTGRES_HOST} -U $${POSTGRES_USER} -d $${POSTGRES_DB}" ]
+      interval: 2m
+      timeout: 30s
+      retries: 5
+      start_period: 30s
+
+  be4.auth.migration:
+    image: migrate/migrate
+    env_file:
+      - .env.auth
+    networks:
+      - be4.auth.db.network
+    volumes:
+      - ./migrations/auth:/migrations
+    entrypoint: [ "sh", "-c" ]
+    command:
+      - 'migrate -path /migrations -database "postgres://$$POSTGRES_USER:$$POSTGRES_PASSWORD@$$POSTGRES_HOST:$$POSTGRES_PORT/$$POSTGRES_DB?sslmode=disable" up'
+    depends_on:
+      be4.auth.db:
+        condition: service_healthy
+        restart: true
+
+  be4.api:
+    build:
+      context: .
+      dockerfile: Docker/Dockerfile.api
+    env_file:
+      - .env.api
+    networks:
+      - be4.api.db.network
+      - be4.microservice.network
+    volumes:
+      - ./logs/be4.api:/app/logs
+    ports:
+      - "8080:8080"
+    depends_on:
+      be4.api.db:
+        condition: service_healthy
+        restart: true
+      be4.api.migration:
+        condition: service_completed_successfully
+
+  be4.api.db:
+    image: postgres:18-bookworm
+    container_name: api.db
+    env_file:
+      - .env.api
+    networks:
+      - be4.api.db.network
+    volumes:
+      - ./out/be4.api.db:/var/lib/postgresql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -h $${POSTGRES_HOST} -U $${POSTGRES_USER} -d $${POSTGRES_DB}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  be4.api.migration:
+    image: migrate/migrate
+    env_file:
+      - .env.api
+    networks:
+      - be4.api.db.network
+    volumes:
+      - ./migrations/api:/migrations
+    entrypoint: [ "sh", "-c" ]
+    command:
+      - 'migrate -path /migrations -database "postgres://$$POSTGRES_USER:$$POSTGRES_PASSWORD@$$POSTGRES_HOST:$$POSTGRES_PORT/$$POSTGRES_DB?sslmode=disable" up'
+    depends_on:
+      be4.api.db:
+        condition: service_healthy
+        restart: true
+
+networks:
+  be4.auth.db.network:
+    external: false
+  be4.api.db.network:
+    external: false
+  be4.microservice.network:
+    external: false

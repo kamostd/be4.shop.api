@@ -1,0 +1,105 @@
+$kind: collection
+description: "Запускать через Collection Runner сверху вниз: папки зависят друг от друга через переменные токенов и id."
+variables:
+  - key: baseUrl
+    value: http://localhost:8080
+    disabled: false
+    secret: false
+  - key: authPrefix
+    value: /api/v1
+    disabled: false
+    secret: false
+  - key: seedPassword
+    value: password
+    disabled: false
+    secret: false
+  - key: adminLogin
+    value: admin
+    disabled: false
+    secret: false
+  - key: managerLogin
+    value: manager
+    disabled: false
+    secret: false
+  - key: sellerLogin
+    value: seller
+    disabled: false
+    secret: false
+  - key: consultantLogin
+    value: consult
+    disabled: false
+    secret: false
+  - key: customerLogin
+    value: customer
+    disabled: false
+    secret: false
+  - key: adminToken
+    value: ""
+    disabled: false
+    secret: false
+  - key: managerToken
+    value: ""
+    disabled: false
+    secret: false
+  - key: sellerToken
+    value: ""
+    disabled: false
+    secret: false
+  - key: consultantToken
+    value: ""
+    disabled: false
+    secret: false
+  - key: customerToken
+    value: ""
+    disabled: false
+    secret: false
+  - key: regToken
+    value: ""
+    disabled: false
+    secret: false
+  - key: regLogin
+    value: ""
+    disabled: false
+    secret: false
+  - key: regEmail
+    value: ""
+    disabled: false
+    secret: false
+  - key: regPassword
+    value: ""
+    disabled: false
+    secret: false
+  - key: supplierId
+    value: ""
+    disabled: false
+    secret: false
+  - key: clientId
+    value: ""
+    disabled: false
+    secret: false
+  - key: productId
+    value: ""
+    disabled: false
+    secret: false
+  - key: imageId
+    value: ""
+    disabled: false
+    secret: false
+  - key: bearer_token_14lb
+    secret: true
+    disabled: false
+  - key: supplierId2
+    value: ""
+    disabled: false
+  - key: clientId2
+    value: ""
+    disabled: false
+  - key: clientId3
+    value: ""
+    disabled: false
+  - key: productId2
+    value: ""
+    disabled: false
+  - key: imageId2
+    value: ""
+    disabled: false

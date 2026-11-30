@@ -1,0 +1,35 @@
+
+FROM golang:1.26.5-bookworm AS builder
+
+WORKDIR /app
+
+COPY ./api/go.mod ./api/go.sum ./api/ 
+
+RUN go -C ./api mod download
+
+COPY ./gen/go.mod ./gen/go.sum  ./gen/ 
+
+RUN go -C ./gen mod download
+
+RUN go work init ./api ./gen
+
+COPY ./api/ ./api/
+COPY ./gen/ ./gen/
+
+RUN go build -o app ./api/cmd/main.go
+
+FROM debian:bookworm-slim AS runner
+
+WORKDIR /app
+
+COPY --from=builder /app/app .
+COPY config.api.yaml .
+
+RUN groupadd -g 1000 grunner && \
+    useradd -u 1000 -g grunner -s /bin/sh runner && \
+    chown -R runner:grunner /app && \
+    chmod -R 750 /app
+
+USER runner
+
+ENTRYPOINT ["./app"]

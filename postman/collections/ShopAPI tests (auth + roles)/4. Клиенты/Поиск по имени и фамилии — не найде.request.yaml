@@ -1,0 +1,18 @@
+$kind: http-request
+name: Поиск по имени и фамилии — не найдено (пустой список)
+url: "{{baseUrl}}/api/v1/client?name=Несуществующий&surname=Никто"
+method: GET
+queryParams:
+  name: Несуществующий
+  surname: Никто
+auth:
+  type: bearer
+  credentials:
+    token: "{{consultantToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 200", function () { pm.response.to.have.status(200); });
+      pm.test("Пустой массив", function () { pm.expect(pm.response.json()).to.eql([]); });
+    language: text/javascript
+order: 10000

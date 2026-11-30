@@ -1,0 +1,19 @@
+$kind: http-request
+name: Получить всех клиентов (limit/offset)
+url: "{{baseUrl}}/api/v1/client?limit=1&offset=0"
+method: GET
+queryParams:
+  limit: "1"
+  offset: "0"
+auth:
+  type: bearer
+  credentials:
+    token: "{{managerToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 200", function () { pm.response.to.have.status(200); });
+      pm.test("Ответ — массив", function () { pm.expect(pm.response.json()).to.be.an("array"); });
+      pm.test("Не больше limit", function () { pm.expect(pm.response.json().length).to.be.at.most(1); });
+    language: text/javascript
+order: 4000

@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/supplier/{{supplierId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "country": "Россия",
+      "city": "Санкт-Петербург",
+      "street": "Невский пр., 10"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{managerToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 200", function () { pm.response.to.have.status(200); });
+      pm.test("Вернулся address_id", function () { pm.expect(pm.response.json().address_id).to.be.a("string").and.not.empty; });
+    language: text/javascript
+order: 8000

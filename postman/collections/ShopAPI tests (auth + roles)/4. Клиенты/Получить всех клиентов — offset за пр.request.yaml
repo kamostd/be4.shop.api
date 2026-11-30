@@ -1,0 +1,18 @@
+$kind: http-request
+name: Получить всех клиентов — offset за пределами (пустой список)
+url: "{{baseUrl}}/api/v1/client?limit=10&offset=100000"
+method: GET
+queryParams:
+  limit: "10"
+  offset: "100000"
+auth:
+  type: bearer
+  credentials:
+    token: "{{managerToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 200", function () { pm.response.to.have.status(200); });
+      pm.test("Пустой массив", function () { pm.expect(pm.response.json()).to.eql([]); });
+    language: text/javascript
+order: 5000

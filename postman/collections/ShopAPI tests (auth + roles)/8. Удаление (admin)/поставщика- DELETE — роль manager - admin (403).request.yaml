@@ -1,0 +1,15 @@
+$kind: http-request
+name: "поставщика: DELETE — роль manager < admin (403)"
+url: "{{baseUrl}}/api/v1/supplier/{{supplierId}}"
+method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: "{{managerToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 403", function () { pm.response.to.have.status(403); });
+      pm.test("Есть текст ошибки", function () { pm.expect(pm.response.json().message).to.be.a("string").and.not.empty; });
+    language: text/javascript
+order: 17000

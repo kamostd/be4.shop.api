@@ -1,0 +1,25 @@
+app_name: auth_mic
+
+postgres:
+  max_connections: 4
+  min_connections: 2
+  create_pool_retry: 3
+  create_pool_timeout: 2s
+  backoff_retry: 2
+
+logger:
+  log_level: DEBUG
+  log_path: logs
+
+hasher:
+  cost: 8
+
+token:
+  access_duration: 30m
+
+db_preparer:
+  valid_migration_version: 1
+
+grpc_server:
+  host:
+  port: 50051

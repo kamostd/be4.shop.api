@@ -1,0 +1,26 @@
+$kind: http-request
+name: Добавить товар — невалидное тело (400)
+url: "{{baseUrl}}/api/v1/product"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "",
+      "category": "",
+      "price": -5,
+      "available_stock": -1
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{managerToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 400", function () { pm.response.to.have.status(400); });
+      pm.test("Есть текст ошибки", function () { pm.expect(pm.response.json().message).to.be.a("string").and.not.empty; });
+    language: text/javascript
+order: 2000

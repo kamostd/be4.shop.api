@@ -1,0 +1,14 @@
+$kind: http-request
+name: "Изображения: GET по id — без токена (401)"
+url: "{{baseUrl}}/api/v1/image/{{imageId}}"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 401", function () { pm.response.to.have.status(401); });
+      pm.test("Есть текст ошибки", function () { pm.expect(pm.response.json().message).to.be.a("string").and.not.empty; });
+      pm.test("WWW-Authenticate: Bearer", function () { pm.expect(pm.response.headers.get("WWW-Authenticate")).to.eql("Bearer"); });
+    language: text/javascript
+order: 12000

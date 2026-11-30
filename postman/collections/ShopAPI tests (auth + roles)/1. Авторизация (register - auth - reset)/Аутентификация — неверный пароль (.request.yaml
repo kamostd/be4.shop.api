@@ -1,0 +1,22 @@
+$kind: http-request
+name: Аутентификация — неверный пароль (401)
+url: "{{baseUrl}}/{{authPrefix}}/auth"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "login": "{{adminLogin}}",
+      "password": "wrong-pass"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 401", function () { pm.response.to.have.status(401); });
+      pm.test("Есть текст ошибки", function () { pm.expect(pm.response.json().message).to.be.a("string").and.not.empty; });
+    language: text/javascript
+order: 13000

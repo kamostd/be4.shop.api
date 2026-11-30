@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/{{authPrefix}}/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{ not json"
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 400", function () { pm.response.to.have.status(400); });
+      pm.test("Есть текст ошибки", function () { pm.expect(pm.response.json().message).to.be.a("string").and.not.empty; });
+    language: text/javascript
+order: 6000

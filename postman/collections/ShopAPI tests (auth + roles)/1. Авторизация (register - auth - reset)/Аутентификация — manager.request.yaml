@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/{{authPrefix}}/auth"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "login": "{{managerLogin}}",
+      "password": "{{seedPassword}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 200", function () { pm.response.to.have.status(200); });
+      pm.test("Вернулся токен", function () { const j = pm.response.json(); const t = j.Token || j.token; pm.expect(t).to.be.a("string").and.not.empty; pm.collectionVariables.set("managerToken", t); });
+    language: text/javascript
+order: 8000

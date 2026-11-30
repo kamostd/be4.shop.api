@@ -1,0 +1,18 @@
+$kind: http-request
+name: "Клиенты: GET все — роль seller < manager (403)"
+url: "{{baseUrl}}/api/v1/client?limit=1&offset=0"
+method: GET
+queryParams:
+  limit: "1"
+  offset: "0"
+auth:
+  type: bearer
+  credentials:
+    token: "{{sellerToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 403", function () { pm.response.to.have.status(403); });
+      pm.test("Есть текст ошибки", function () { pm.expect(pm.response.json().message).to.be.a("string").and.not.empty; });
+    language: text/javascript
+order: 23000

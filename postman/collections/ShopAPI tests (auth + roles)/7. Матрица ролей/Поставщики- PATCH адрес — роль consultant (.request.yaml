@@ -1,0 +1,26 @@
+$kind: http-request
+name: "Поставщики: PATCH адрес — роль consultant (403)"
+url: "{{baseUrl}}/api/v1/supplier/{{supplierId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "country": "Россия",
+      "city": "Санкт-Петербург",
+      "street": "Невский пр., 10"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{consultantToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 403", function () { pm.response.to.have.status(403); });
+      pm.test("Есть текст ошибки", function () { pm.expect(pm.response.json().message).to.be.a("string").and.not.empty; });
+      pm.test("Нет WWW-Authenticate", function () { pm.expect(pm.response.headers.has("WWW-Authenticate")).to.be.false; });
+    language: text/javascript
+order: 34000

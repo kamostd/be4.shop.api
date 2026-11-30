@@ -1,0 +1,33 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/image/{{imageId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "data": [
+        255,
+        216,
+        255,
+        224,
+        0,
+        16,
+        74,
+        70,
+        73,
+        70
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{managerToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 204", function () { pm.response.to.have.status(204); });
+      pm.test("Тело пустое", function () { pm.expect(pm.response.text()).to.eql(""); });
+    language: text/javascript
+order: 9000

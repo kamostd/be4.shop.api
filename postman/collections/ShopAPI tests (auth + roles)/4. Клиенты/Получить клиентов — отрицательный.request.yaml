@@ -1,0 +1,18 @@
+$kind: http-request
+name: Получить клиентов — отрицательный offset (400)
+url: "{{baseUrl}}/api/v1/client?limit=10&offset=-1"
+method: GET
+queryParams:
+  limit: "10"
+  offset: "-1"
+auth:
+  type: bearer
+  credentials:
+    token: "{{managerToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 400", function () { pm.response.to.have.status(400); });
+      pm.test("Есть текст ошибки", function () { pm.expect(pm.response.json().message).to.be.a("string").and.not.empty; });
+    language: text/javascript
+order: 8000

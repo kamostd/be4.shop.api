@@ -1,0 +1,18 @@
+$kind: http-request
+name: "Клиенты: поиск — роль customer < consultant (403)"
+url: "{{baseUrl}}/api/v1/client?name=Иван&surname=Петров"
+method: GET
+queryParams:
+  name: Иван
+  surname: Петров
+auth:
+  type: bearer
+  credentials:
+    token: "{{customerToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 403", function () { pm.response.to.have.status(403); });
+      pm.test("Есть текст ошибки", function () { pm.expect(pm.response.json().message).to.be.a("string").and.not.empty; });
+    language: text/javascript
+order: 25000

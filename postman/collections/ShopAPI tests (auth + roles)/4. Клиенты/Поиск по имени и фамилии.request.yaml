@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/client?name=Иван&surname=Петров"
+method: GET
+queryParams:
+  name: Иван
+  surname: Петров
+auth:
+  type: bearer
+  credentials:
+    token: "{{consultantToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 200", function () { pm.response.to.have.status(200); });
+      pm.test("Ответ — массив", function () { pm.expect(pm.response.json()).to.be.an("array"); });
+      pm.test("Список не пуст", function () { pm.expect(pm.response.json().length).to.be.above(0); });
+    language: text/javascript
+order: 9000

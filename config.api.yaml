@@ -1,0 +1,20 @@
+app_name: shop_api
+
+postgres:
+  max_connections: 4
+  min_connections: 2
+  create_pool_retry: 3
+  create_pool_timeout: 2s
+  backoff_retry: 2
+
+logger:
+  log_level: DEBUG
+  log_path: logs
+
+grpc_client:
+  host: be4.auth
+  port: 50051
+
+http_server:
+  host: 
+  port: 8080

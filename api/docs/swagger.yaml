@@ -1,0 +1,1040 @@
+basePath: /
+definitions:
+  view.Address:
+    properties:
+      city:
+        example: Москва
+        type: string
+      country:
+        example: Россия
+        type: string
+      street:
+        example: ул. Ленина, 1
+        type: string
+    type: object
+  view.AuthenticationRequest:
+    properties:
+      login:
+        maxLength: 21
+        type: string
+      password:
+        maxLength: 21
+        type: string
+    required:
+    - login
+    - password
+    type: object
+  view.ChangeAddressRequest:
+    properties:
+      city:
+        example: Санкт-Петербург
+        type: string
+      country:
+        example: Россия
+        type: string
+      street:
+        example: Невский пр., 10
+        type: string
+    type: object
+  view.ChangeAddressResponse:
+    properties:
+      address_id:
+        example: 9a1c4e2d-1b7f-4c3a-8e5d-0f6a2b9c7d11
+        format: uuid
+        type: string
+    type: object
+  view.ChangeImageRequest:
+    properties:
+      data:
+        example: iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAX+XDSwAAAABJRU5ErkJggg==
+        format: byte
+        type: string
+    type: object
+  view.ClientRequest:
+    properties:
+      address:
+        $ref: '#/definitions/view.Address'
+      birthday:
+        example: "1990-05-17"
+        format: date
+        type: string
+      client_name:
+        example: Иван
+        type: string
+      client_surname:
+        example: Петров
+        type: string
+      gender:
+        enum:
+        - male
+        - female
+        example: male
+        type: string
+    type: object
+  view.ClientResponse:
+    properties:
+      address_id:
+        example: 9a1c4e2d-1b7f-4c3a-8e5d-0f6a2b9c7d11
+        format: uuid
+        type: string
+      birthday:
+        example: "1990-05-17"
+        format: date
+        type: string
+      client_name:
+        example: Иван
+        type: string
+      client_surname:
+        example: Петров
+        type: string
+      gender:
+        example: male
+        type: string
+      id:
+        example: 3f2b8c1e-6a4d-4e9b-9c1a-7d5e2f0a1b34
+        format: uuid
+        type: string
+      registration_date:
+        example: "2025-01-15"
+        format: date
+        type: string
+    type: object
+  view.DecreaseProductRequest:
+    properties:
+      quantity:
+        example: 2
+        minimum: 1
+        type: integer
+    type: object
+  view.ErrorResponse:
+    properties:
+      message:
+        example: invalid query
+        type: string
+    type: object
+  view.ProductRequest:
+    properties:
+      available_stock:
+        example: 15
+        minimum: 0
+        type: integer
+      category:
+        example: Холодильники
+        type: string
+      image_id:
+        example: e5b1f3a7-8c2d-4d6e-a9f0-3b7c1d5e9a24
+        format: uuid
+        type: string
+      name:
+        example: Холодильник Bosch KGN39
+        type: string
+      price:
+        example: 64999.9
+        type: number
+      supplier_id:
+        example: c7d3a5e1-2f4b-4a8c-b6d9-1e0f3a5b7c92
+        format: uuid
+        type: string
+    type: object
+  view.ProductResponse:
+    properties:
+      available_stock:
+        example: 15
+        type: integer
+      category:
+        example: Холодильники
+        type: string
+      id:
+        example: b2e4d6f8-1a3c-4b5d-8e7f-9a0c2e4d6f81
+        format: uuid
+        type: string
+      image_id:
+        example: e5b1f3a7-8c2d-4d6e-a9f0-3b7c1d5e9a24
+        format: uuid
+        type: string
+      last_update_date:
+        example: "2025-01-15"
+        format: date
+        type: string
+      name:
+        example: Холодильник Bosch KGN39
+        type: string
+      price:
+        example: 64999.9
+        type: number
+      supplier_id:
+        example: c7d3a5e1-2f4b-4a8c-b6d9-1e0f3a5b7c92
+        format: uuid
+        type: string
+    type: object
+  view.RegistrationRequest:
+    properties:
+      email:
+        maxLength: 254
+        type: string
+      login:
+        maxLength: 21
+        minLength: 5
+        type: string
+      name:
+        maxLength: 21
+        minLength: 5
+        type: string
+      password:
+        maxLength: 21
+        minLength: 5
+        type: string
+      phone:
+        maxLength: 32
+        type: string
+      surname:
+        maxLength: 21
+        minLength: 5
+        type: string
+    required:
+    - email
+    - login
+    - name
+    - password
+    - phone
+    - surname
+    type: object
+  view.ResetRequest:
+    properties:
+      email:
+        maxLength: 254
+        type: string
+    required:
+    - email
+    type: object
+  view.SaveClientResponse:
+    properties:
+      id:
+        example: 3f2b8c1e-6a4d-4e9b-9c1a-7d5e2f0a1b34
+        format: uuid
+        type: string
+    type: object
+  view.SaveImageRequest:
+    properties:
+      data:
+        example: iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAX+XDSwAAAABJRU5ErkJggg==
+        format: byte
+        type: string
+      product_id:
+        example: b2e4d6f8-1a3c-4b5d-8e7f-9a0c2e4d6f81
+        format: uuid
+        type: string
+    type: object
+  view.SaveImageResponse:
+    properties:
+      id:
+        example: e5b1f3a7-8c2d-4d6e-a9f0-3b7c1d5e9a24
+        format: uuid
+        type: string
+    type: object
+  view.SaveProductResponse:
+    properties:
+      id:
+        example: b2e4d6f8-1a3c-4b5d-8e7f-9a0c2e4d6f81
+        format: uuid
+        type: string
+    type: object
+  view.SaveSupplierResponse:
+    properties:
+      id:
+        example: c7d3a5e1-2f4b-4a8c-b6d9-1e0f3a5b7c92
+        format: uuid
+        type: string
+    type: object
+  view.SupplierRequest:
+    properties:
+      address:
+        $ref: '#/definitions/view.Address'
+      name:
+        example: ООО Техноснаб
+        type: string
+      phone_number:
+        example: "+79991234567"
+        type: string
+    type: object
+  view.SupplierResponse:
+    properties:
+      address_id:
+        example: 9a1c4e2d-1b7f-4c3a-8e5d-0f6a2b9c7d11
+        format: uuid
+        type: string
+      id:
+        example: c7d3a5e1-2f4b-4a8c-b6d9-1e0f3a5b7c92
+        format: uuid
+        type: string
+      name:
+        example: ООО Техноснаб
+        type: string
+      phone_number:
+        example: "+79991234567"
+        type: string
+    type: object
+  view.TokenResponse:
+    properties:
+      token:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: API магазина
+  title: Shop API
+  version: "1.0"
+paths:
+  /api/v1/client:
+    get:
+      description: Если переданы name и surname, возвращает совпадения. Иначе возвращает
+        список с необязательной пагинацией.
+      parameters:
+      - description: Имя (только вместе с surname)
+        example: Иван
+        in: query
+        name: name
+        type: string
+      - description: Фамилия (только вместе с name)
+        example: Петров
+        in: query
+        name: surname
+        type: string
+      - description: Лимит
+        example: 10
+        in: query
+        minimum: 0
+        name: limit
+        type: integer
+      - description: Смещение
+        example: 0
+        in: query
+        minimum: 0
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/view.ClientResponse'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Список клиентов или поиск по имени и фамилии
+      tags:
+      - clients
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Данные клиента
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/view.ClientRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/view.SaveClientResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Создать клиента
+      tags:
+      - clients
+  /api/v1/client/{client_id}:
+    delete:
+      parameters:
+      - description: ID клиента (UUID)
+        format: uuid
+        in: path
+        name: client_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Удалить клиента
+      tags:
+      - clients
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID клиента (UUID)
+        format: uuid
+        in: path
+        name: client_id
+        required: true
+        type: string
+      - description: Новый адрес
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/view.ChangeAddressRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/view.ChangeAddressResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Изменить адрес клиента
+      tags:
+      - clients
+  /api/v1/image:
+    post:
+      consumes:
+      - application/json
+      description: Данные изображения передаются в JSON как base64-строка (поле []byte
+        в Go кодируется в base64).
+      parameters:
+      - description: ID продукта и данные изображения
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/view.SaveImageRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/view.SaveImageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Добавить изображение продукта
+      tags:
+      - images
+  /api/v1/image/{image_id}:
+    delete:
+      parameters:
+      - description: ID изображения (UUID)
+        format: uuid
+        in: path
+        name: image_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Удалить изображение
+      tags:
+      - images
+    get:
+      parameters:
+      - description: ID изображения (UUID)
+        format: uuid
+        in: path
+        name: image_id
+        required: true
+        type: string
+      produces:
+      - application/octet-stream
+      responses:
+        "200":
+          description: Бинарные данные изображения
+          schema:
+            type: file
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Получить изображение по ID
+      tags:
+      - images
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID изображения (UUID)
+        format: uuid
+        in: path
+        name: image_id
+        required: true
+        type: string
+      - description: Новые данные изображения
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/view.ChangeImageRequest'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Изменить изображение
+      tags:
+      - images
+  /api/v1/image/product/{product_id}:
+    get:
+      parameters:
+      - description: ID продукта (UUID)
+        format: uuid
+        in: path
+        name: product_id
+        required: true
+        type: string
+      produces:
+      - application/octet-stream
+      responses:
+        "200":
+          description: Бинарные данные изображения
+          schema:
+            type: file
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Получить изображение по ID продукта
+      tags:
+      - images
+  /api/v1/product:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/view.ProductResponse'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Список доступных продуктов
+      tags:
+      - products
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Данные продукта
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/view.ProductRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/view.SaveProductResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Создать продукт
+      tags:
+      - products
+  /api/v1/product/{product_id}:
+    delete:
+      parameters:
+      - description: ID продукта (UUID)
+        format: uuid
+        in: path
+        name: product_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Удалить продукт
+      tags:
+      - products
+    get:
+      parameters:
+      - description: ID продукта (UUID)
+        format: uuid
+        in: path
+        name: product_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/view.ProductResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Получить продукт по ID
+      tags:
+      - products
+  /api/v1/product/{product_id}/stock:
+    patch:
+      consumes:
+      - application/json
+      description: Уменьшает available_stock на указанное количество и возвращает
+        обновлённый продукт.
+      parameters:
+      - description: ID продукта и количество
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/view.DecreaseProductRequest'
+      - description: ID продукта (UUID)
+        format: uuid
+        in: path
+        name: product_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/view.ProductResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Уменьшить остаток продукта
+      tags:
+      - products
+  /api/v1/supplier:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/view.SupplierResponse'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Список поставщиков
+      tags:
+      - suppliers
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Данные поставщика
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/view.SupplierRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/view.SaveSupplierResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Создать поставщика
+      tags:
+      - suppliers
+  /api/v1/supplier/{supplier_id}:
+    delete:
+      parameters:
+      - description: ID поставщика (UUID)
+        format: uuid
+        in: path
+        name: supplier_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Удалить поставщика
+      tags:
+      - suppliers
+    get:
+      parameters:
+      - description: ID поставщика (UUID)
+        format: uuid
+        in: path
+        name: supplier_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/view.SupplierResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Получить поставщика по ID
+      tags:
+      - suppliers
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID поставщика (UUID)
+        format: uuid
+        in: path
+        name: supplier_id
+        required: true
+        type: string
+      - description: Новый адрес
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/view.ChangeAddressRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/view.ChangeAddressResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Изменить адрес поставщика
+      tags:
+      - suppliers
+  /auth:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Учётные данные
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/view.AuthenticationRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/view.TokenResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+      summary: Аутентификация
+      tags:
+      - auth
+  /register:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Данные регистрации
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/view.RegistrationRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/view.TokenResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+      summary: Регистрация пользователя
+      tags:
+      - auth
+  /reset:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Email пользователя
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/view.ResetRequest'
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/view.ErrorResponse'
+      summary: Сброс пароля
+      tags:
+      - auth
+securityDefinitions:
+  BearerAuth:
+    description: 'JWT в формате: Bearer {token}'
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

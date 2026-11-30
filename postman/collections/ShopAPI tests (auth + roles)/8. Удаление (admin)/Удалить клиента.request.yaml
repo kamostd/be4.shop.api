@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/client/{{clientId}}"
+method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 204", function () { pm.response.to.have.status(204); });
+      pm.test("Тело пустое", function () { pm.expect(pm.response.text()).to.eql(""); });
+    language: text/javascript
+order: 13000

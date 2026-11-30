@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/supplier"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "ООО Бытовая Техника",
+      "phone_number": "+79001234567",
+      "address": {
+        "country": "Россия",
+        "city": "Москва",
+        "street": "Тверская, 1"
+      }
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{managerToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 201", function () { pm.response.to.have.status(201); });
+      pm.test("Вернулся id", function () { const j = pm.response.json(); pm.expect(j.id).to.be.a("string").and.not.empty; pm.collectionVariables.set("supplierId", j.id); });
+    language: text/javascript
+order: 1000

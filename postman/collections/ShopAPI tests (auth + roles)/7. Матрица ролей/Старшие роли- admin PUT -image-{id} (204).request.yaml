@@ -1,0 +1,34 @@
+$kind: http-request
+name: "Старшие роли: admin PUT /image/{id} (204)"
+url: "{{baseUrl}}/api/v1/image/{{imageId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "data": [
+        255,
+        216,
+        255,
+        224,
+        0,
+        16,
+        74,
+        70,
+        73,
+        70
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 204", function () { pm.response.to.have.status(204); });
+      pm.test("Тело пустое", function () { pm.expect(pm.response.text()).to.eql(""); });
+    language: text/javascript
+order: 26000

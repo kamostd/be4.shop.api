@@ -1,0 +1,23 @@
+$kind: http-request
+name: Уменьшить количество — невалидное тело (400)
+url: "{{baseUrl}}/api/v1/product/{{productId}}/stock"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "quantity": -1
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{sellerToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 400", function () { pm.response.to.have.status(400); });
+      pm.test("Есть текст ошибки", function () { pm.expect(pm.response.json().message).to.be.a("string").and.not.empty; });
+    language: text/javascript
+order: 10000

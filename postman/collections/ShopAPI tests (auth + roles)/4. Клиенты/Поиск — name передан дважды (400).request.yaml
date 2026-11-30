@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/client?name=Иван&name=Пётр&surname=Петров"
+method: GET
+queryParams:
+  - key: name
+    value: Иван
+  - key: name
+    value: Пётр
+  - key: surname
+    value: Петров
+auth:
+  type: bearer
+  credentials:
+    token: "{{consultantToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 400", function () { pm.response.to.have.status(400); });
+      pm.test("Есть текст ошибки", function () { pm.expect(pm.response.json().message).to.be.a("string").and.not.empty; });
+    language: text/javascript
+order: 13000

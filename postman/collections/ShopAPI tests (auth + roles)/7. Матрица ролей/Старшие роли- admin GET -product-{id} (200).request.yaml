@@ -1,0 +1,13 @@
+$kind: http-request
+name: "Старшие роли: admin GET /product/{id} (200)"
+url: "{{baseUrl}}/api/v1/product/{{productId}}"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test("Статус 200", function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 19000

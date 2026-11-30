@@ -1,0 +1,32 @@
+$kind: http-request
+name: "Клиенты: POST — роль consultant < seller (403)"
+url: "{{baseUrl}}/api/v1/client"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Иван",
+      "surname": "Петров",
+      "birthday": "1990-05-20T00:00:00Z",
+      "gender": "male",
+      "registration_date": "2024-01-15T00:00:00Z",
+      "address": {
+        "country": "Россия",
+        "city": "Москва",
+        "street": "Тверская, 1"
+      }
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{consultantToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 403", function () { pm.response.to.have.status(403); });
+      pm.test("Есть текст ошибки", function () { pm.expect(pm.response.json().message).to.be.a("string").and.not.empty; });
+    language: text/javascript
+order: 19000

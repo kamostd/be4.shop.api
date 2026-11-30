@@ -1,0 +1,3 @@
+$kind: collection
+name: 1. Авторизация (register / auth / reset)
+order: 23000

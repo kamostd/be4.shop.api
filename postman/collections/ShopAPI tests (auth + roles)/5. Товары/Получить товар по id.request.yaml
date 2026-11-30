@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/product/{{productId}}"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{customerToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 200", function () { pm.response.to.have.status(200); });
+      pm.test("Поля товара", function () { const j = pm.response.json(); pm.expect(j.id).to.eql(pm.collectionVariables.get("productId")); pm.expect(j.name).to.eql("Холодильник Samsung"); pm.expect(j.price).to.eql("59999.99"); pm.expect(j.available_stock).to.eql(10); });
+    language: text/javascript
+order: 4000

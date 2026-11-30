@@ -1,0 +1,17 @@
+$kind: http-request
+name: "Старшие роли: admin GET /image/{id} (200)"
+url: "{{baseUrl}}/api/v1/image/{{imageId}}"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 200", function () { pm.response.to.have.status(200); });
+      pm.test("Content-Type = application/octet-stream", function () { pm.expect(pm.response.headers.get("Content-Type")).to.include("application/octet-stream"); });
+      pm.test("Content-Disposition: attachment", function () { pm.expect(pm.response.headers.get("Content-Disposition") || "").to.include("attachment"); });
+      pm.test("Тело не пустое", function () { pm.expect(pm.response.stream.length).to.be.above(0); });
+    language: text/javascript
+order: 23000

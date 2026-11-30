@@ -1,0 +1,36 @@
+
+FROM golang:1.26.5-bookworm AS builder
+
+WORKDIR /app
+
+COPY ./auth/go.mod ./auth/go.sum ./auth/ 
+
+RUN go -C ./auth mod download
+
+COPY ./gen/go.mod ./gen/go.sum  ./gen/ 
+
+RUN go -C ./gen mod download
+
+RUN go work init ./auth ./gen
+
+COPY ./auth/ ./auth/
+COPY ./gen/ ./gen/
+
+RUN go build -o grpc_auth ./auth/cmd/app/main.go
+
+FROM debian:bookworm-slim AS runner
+
+WORKDIR /app
+
+COPY --from=builder /app/grpc_auth .
+COPY --from=builder /app/auth/static/ static/
+COPY config.auth.yaml .
+
+RUN groupadd -g 1000 grunner && \
+    useradd -u 1000 -g grunner -s /bin/sh runner && \
+    chown -R runner:grunner /app && \
+    chmod -R 750 /app
+
+USER runner
+
+ENTRYPOINT ["./grpc_auth"]

@@ -1,0 +1,15 @@
+$kind: http-request
+name: "Очистка: удалить клиента 3 (admin, 204)"
+url: "{{baseUrl}}/api/v1/client/{{clientId3}}"
+method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус 204", function () { pm.response.to.have.status(204); });
+      pm.test("Тело пустое", function () { pm.expect(pm.response.text()).to.eql(""); });
+    language: text/javascript
+order: 55000
